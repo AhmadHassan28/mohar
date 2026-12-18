@@ -10,11 +10,11 @@ import { todayDMY } from '../lib/watermark.js'
   Until someone taps, the open panel follows the scroll.
 */
 const PANELS = [
-  { letter: 'M', key: 'visa', bg: 'bg-seal', fg: 'text-paper' },
-  { letter: 'O', key: 'hec', bg: 'bg-ink', fg: 'text-paper' },
-  { letter: 'H', key: 'job', bg: 'bg-manila-deep', fg: 'text-toner' },
-  { letter: 'A', key: 'bank', bg: 'bg-tag', fg: 'text-paper' },
-  { letter: 'R', key: 'rent', bg: 'bg-toner', fg: 'text-paper' },
+  { letter: 'M', key: 'visa', bg: 'bg-ink', fg: 'text-paper' },
+  { letter: 'O', key: 'hec', bg: 'bg-raat', fg: 'text-paper' },
+  { letter: 'H', key: 'job', bg: 'bg-seal', fg: 'text-paper' },
+  { letter: 'A', key: 'bank', bg: 'bg-haldi', fg: 'text-toner' },
+  { letter: 'R', key: 'rent', bg: 'bg-ink-soft', fg: 'text-ink' },
 ]
 
 export default function MoharAccordion({ onPick }) {
@@ -22,7 +22,7 @@ export default function MoharAccordion({ onPick }) {
   const reduced = usePrefersReducedMotion()
   const [ref, p] = useScrollProgress('view')
   const [picked, setPicked] = useState(null)
-  const fromScroll = Math.min(PANELS.length - 1, Math.max(0, Math.floor((p - 0.25) / 0.09)))
+  const fromScroll = Math.min(PANELS.length - 1, Math.max(0, Math.floor((p - 0.3) / 0.075)))
   const open = picked ?? (reduced ? 1 : fromScroll)
   const names = t('acc_names')
   const date = todayDMY()
@@ -74,7 +74,7 @@ export default function MoharAccordion({ onPick }) {
                   <p className="mt-3 w-fit -rotate-2 rounded-md border-[3px] border-current px-2 py-1 text-[clamp(.8rem,2.8vw,1.05rem)] font-bold">
                     {lang === 'en' ? app.en : app.ur} • {date}
                   </p>
-                  <button className="pointer-events-auto mt-4 w-fit rounded-full bg-paper px-4 py-2 text-sm font-bold text-toner shadow-[0_3px_0_rgba(0,0,0,.3)]" onClick={() => onPick(pn.key)}>
+                  <button className="pointer-events-auto mt-4 min-h-11 w-fit rounded-full bg-paper px-4 py-2 text-sm font-bold text-toner shadow-[0_3px_0_rgba(0,0,0,.25)]" onClick={() => onPick(pn.key)}>
                     {t('acc_go')}
                   </button>
                 </div>

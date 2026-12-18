@@ -10,7 +10,7 @@ import { usePrefersReducedMotion } from '../hooks/useScrollProgress.js'
 const DOTS = 9
 const REACH = 300
 
-export default function InkButton({ children, onClick, className = '', ink = '#1C1B22' }) {
+export default function InkButton({ children, onClick, className = '', ink = '#1B1236' }) {
   const reduced = usePrefersReducedMotion()
   const wrap = useRef(null)
   const circles = useRef([])

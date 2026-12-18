@@ -11,8 +11,8 @@
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
     "jspdf": "^4.2.1",
     "qrcode": "^1.5.4",

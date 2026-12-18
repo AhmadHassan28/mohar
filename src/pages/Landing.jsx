@@ -78,7 +78,7 @@ function DiaryChapter() {
   const p = reduced ? 1 : raw
   const rows = t('diary_rows')
   return (
-    <section ref={ref} className="bg-ink py-20 text-paper" aria-labelledby="diary-h">
+    <section ref={ref} className="bg-raat py-20 text-paper" aria-labelledby="diary-h">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-[1fr_1.1fr] sm:items-center sm:px-16">
         <div>
           <h2 id="diary-h" className="display text-[clamp(2.2rem,6vw,4.4rem)]">
@@ -86,7 +86,7 @@ function DiaryChapter() {
           </h2>
           <p className="mt-4 max-w-[46ch] text-lg text-paper/85">{t('diary_text')}</p>
         </div>
-        <div className="rounded-[14px] bg-paper p-5 text-toner" style={{ backgroundImage: 'repeating-linear-gradient(transparent 0 47px, rgba(65,39,176,.18) 47px 48px)' }}>
+        <div className="rounded-[14px] bg-paper p-5 text-toner" style={{ backgroundImage: 'repeating-linear-gradient(transparent 0 47px, rgba(61,34,179,.16) 47px 48px)' }}>
           <table className="w-full text-left">
             <caption className="sr-only">{t('di_title')}</caption>
             <tbody>
@@ -132,7 +132,7 @@ export default function Landing({ app }) {
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-16" aria-labelledby="private-h">
         <div className="grid gap-10 sm:grid-cols-[auto_1fr] sm:items-center">
           <div className="mx-auto w-40 sm:w-56">
-            <InkStamp color="#1E6A45" ring="SIRF IS PHONE MEIN • NO UPLOAD • " center="OFFLINE" sub="" title={t('private_title')} className="h-auto w-full -rotate-6" />
+            <InkStamp color="#1F7A4D" ring="SIRF IS PHONE MEIN • NO UPLOAD • " center="OFFLINE" sub="" title={t('private_title')} className="h-auto w-full -rotate-6" />
           </div>
           <div>
             <h2 id="private-h" className="display text-[clamp(2.2rem,6vw,4.4rem)]">
@@ -176,13 +176,13 @@ export default function Landing({ app }) {
         </div>
       </section>
 
-      <section className="bg-seal px-4 pt-24 pb-36 text-center text-paper sm:px-16" aria-labelledby="cta-h">
-        <InkStamp color="#FBFAF6" className="mx-auto h-auto w-28 rotate-[-10deg]" />
+      <section className="bg-ink px-4 pt-24 pb-36 text-center text-paper sm:px-16" aria-labelledby="cta-h">
+        <InkStamp color="#FFFAF1" className="mx-auto h-auto w-28 rotate-[-10deg]" />
         <h2 id="cta-h" className="display mx-auto mt-6 max-w-[16ch] text-[clamp(2.4rem,7vw,5rem)]">
           {t('cta_title')}
         </h2>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <InkButton className="btn bg-toner px-6 text-paper" onClick={start}>
+          <InkButton ink="#FFFAF1" className="btn bg-paper px-6 text-ink" onClick={start}>
             {t('start')}
           </InkButton>
           <button className="btn border-2 border-paper text-paper" onClick={trySample}>

@@ -42,7 +42,7 @@ export function atkinson(rgba, w, h, { threshold = 128, contrast = 1.25 } = {}) 
 }
 
 /** Draws a source canvas/image as a toner-on-paper photostat canvas. */
-export function photostat(source, width, { ink = [28, 27, 34], paper = [251, 250, 246] } = {}) {
+export function photostat(source, width, { ink = [27, 18, 54], paper = [255, 250, 241] } = {}) {
   const sw = source.width
   const sh = source.height
   const height = Math.round((width * sh) / sw)

@@ -64,10 +64,12 @@ export default function ExplodedCard() {
   const tip = easeOut(seg(p, 0.04, 0.22)) * (1 - close)
   const rx = 56 * tip
   const rz = -32 * tip
-  const lift = (i) => easeOut(seg(p, 0.2 + i * 0.07, 0.32 + i * 0.07)) * (1 - close)
+  const lift = (i) => easeOut(seg(p, 0.2 + i * 0.075, 0.29 + i * 0.075)) * (1 - close)
   const drop = easeOut(seg(p, 0.54, 0.68))
   const gap = 'clamp(40px, 10.5vw, 66px)'
-  const caption = p < 0.5 ? t('ex_c1') : p < 0.8 ? t('ex_c2') : t('story_c5')
+  const layerNow = p >= 0.2 && p < 0.5 ? Math.min(3, Math.floor((p - 0.2) / 0.075)) : -1
+  const caption = p < 0.2 ? t('ex_c1') : layerNow >= 0 ? null : p < 0.74 ? t('ex_c2') : t('story_c5')
+  const captionKey = caption ?? 'layer' + layerNow
   const vars = { '--rx-inv': `${-rx}deg`, '--rz-inv': `${-rz}deg` }
 
   return (
@@ -85,7 +87,7 @@ export default function ExplodedCard() {
             {imgs && (
               <>
                 {/* the card body; holes where parts have lifted away */}
-                <div className="absolute inset-0 rounded-[10px] shadow-[0_20px_50px_rgba(28,27,34,.25)]" style={{ backgroundImage: `url(${imgs.plain})`, backgroundSize: '100% 100%' }} />
+                <div className="absolute inset-0 rounded-[10px] shadow-[0_20px_50px_rgba(27,18,54,.25)]" style={{ backgroundImage: `url(${imgs.plain})`, backgroundSize: '100% 100%' }} />
                 {PARTS.map((r, i) => (
                   <div key={'h' + i} className="absolute rounded-md border-2 border-dashed border-toner/40 bg-[#e9f6ef]" style={{ ...crop(imgs.plain, r), backgroundImage: 'none', opacity: lift(i) }} />
                 ))}
@@ -98,7 +100,7 @@ export default function ExplodedCard() {
                       ...crop(imgs.plain, r),
                       transformStyle: 'preserve-3d',
                       transform: `translateZ(calc(${lift(i)} * ${gap} * ${i + 1}))`,
-                      boxShadow: lift(i) > 0.05 ? '0 10px 18px rgba(28,27,34,.25)' : 'none',
+                      boxShadow: lift(i) > 0.05 ? '0 10px 18px rgba(27,18,54,.25)' : 'none',
                     }}
                   >
                     <Label title={layers[i][0]} text={layers[i][1]} show={lift(i)} left={`${((W - r.x) / r.w) * 100}%`} />
@@ -112,7 +114,7 @@ export default function ExplodedCard() {
                     backgroundImage: `url(${imgs.layer})`,
                     backgroundSize: '100% 100%',
                     opacity: drop,
-                    transform: `translateZ(calc(${gap} * ${lerp(7.5, 5.2, drop) * (1 - close)}))`,
+                    transform: `translateZ(calc(${gap} * ${lerp(6.4, 5.2, drop) * (1 - close)}))`,
                     outline: drop > 0 && close < 1 ? `2px dashed rgba(190,42,31,${0.6 * (1 - close)})` : 'none',
                   }}
                 >
@@ -137,11 +139,18 @@ export default function ExplodedCard() {
           </li>
         </ul>
 
-        <p key={caption} className="mx-auto max-w-[34ch] text-center text-[clamp(1.05rem,2.6vw,1.5rem)] leading-snug font-bold motion-safe:animate-[cap_400ms_ease-out]">
-          {caption}
-        </p>
+        <div className="mx-auto min-h-[5.5rem] max-w-[36ch] rounded-2xl bg-raat px-4 py-3 text-center text-paper shadow-[3px_4px_0_rgba(27,18,54,.2)]" aria-hidden="true">
+          <p key={captionKey} className="text-[clamp(1.05rem,2.6vw,1.45rem)] leading-snug font-bold motion-safe:animate-[cap_420ms_cubic-bezier(.2,.8,.2,1)]">
+            {caption ?? (
+              <>
+                <span className="text-haldi">{layers[layerNow][0]}</span>
+                <span className="block text-paper/85">{layers[layerNow][1]}</span>
+              </>
+            )}
+          </p>
+        </div>
         <p className="sr-only" aria-live="polite">
-          {caption}
+          {caption ?? `${layers[layerNow][0]}: ${layers[layerNow][1]}`}
         </p>
       </div>
     </section>

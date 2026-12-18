@@ -1,6 +1,6 @@
 import { scoreBand } from '../lib/names.js'
 
-const COLORS = { green: '#15803d', yellow: '#ca8a04', orange: '#ea580c', red: '#B42318', none: '#9ca3af' }
+const COLORS = { green: '#1F7A4D', yellow: '#D9961A', orange: '#DD6420', red: '#C9381F', none: '#B9A98C' }
 
 export default function ScoreRing({ score, size = 132 }) {
   const band = scoreBand(score)
@@ -9,7 +9,7 @@ export default function ScoreRing({ score, size = 132 }) {
   const pct = score == null ? 0 : score / 100
   return (
     <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={`Score ${score ?? '-'} / 100`}>
-      <circle cx="60" cy="60" r={r} fill="none" stroke="#e5e7eb" strokeWidth="12" />
+      <circle cx="60" cy="60" r={r} fill="none" stroke="#EAD7B4" strokeWidth="12" />
       <circle
         cx="60"
         cy="60"
@@ -22,7 +22,7 @@ export default function ScoreRing({ score, size = 132 }) {
         transform="rotate(-90 60 60)"
         style={{ transition: 'stroke-dasharray 500ms ease-out' }}
       />
-      <text x="60" y="68" textAnchor="middle" fontSize="30" fontWeight="800" fill="#1c2420">
+      <text x="60" y="68" textAnchor="middle" fontSize="30" fontWeight="800" fill="#1B1236">
         {score ?? '–'}
       </text>
     </svg>
@@ -31,7 +31,7 @@ export default function ScoreRing({ score, size = 132 }) {
 
 export const SEVERITY_CLASS = {
   green: 'bg-tag-soft text-tag border-tag/30',
-  yellow: 'bg-yellow-100 text-yellow-900 border-yellow-300',
-  orange: 'bg-orange-100 text-orange-900 border-orange-300',
+  yellow: 'bg-haldi/25 text-[#6b4a05] border-haldi',
+  orange: 'bg-[#fde3cf] text-[#8a3a0c] border-[#e9a06d]',
   red: 'bg-seal-soft text-seal-dark border-seal/30',
 }
