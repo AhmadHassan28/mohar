@@ -1,5 +1,7 @@
 # Mohar — naam pakka, copy mehfooz
 
+**Live:** https://mohar-five-alpha.vercel.app/
+
 **Mohar** is a free, privacy-first web app for people in Pakistan who hand over copies of their ID (CNIC) for a visa, HEC verification, a job, a bank, a SIM or a rent agreement.
 
 1. **Naam Check**: compares how your name and your father's name are written across your documents (CNIC, Passport, Matric, Degree…) and flags spelling variants, initials, order changes and missing names.
