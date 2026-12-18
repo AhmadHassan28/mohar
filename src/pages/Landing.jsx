@@ -4,6 +4,7 @@ import { seg, lerp } from '../lib/scroll.js'
 import { compareNames } from '../lib/names.js'
 import SpiralHero from '../components/SpiralHero.jsx'
 import ExplodedCard from '../components/ExplodedCard.jsx'
+import ThappaSection from '../components/ThappaSection.jsx'
 import CompareDrag from '../components/CompareDrag.jsx'
 import MoharAccordion from '../components/MoharAccordion.jsx'
 import InkButton from '../components/InkButton.jsx'
@@ -124,6 +125,7 @@ export default function Landing({ app }) {
     <div>
       <SpiralHero />
       <ExplodedCard />
+      <ThappaSection />
       <MoharAccordion onPick={pick} />
       <CompareDrag />
       <NameChapter />
