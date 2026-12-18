@@ -19,9 +19,10 @@ export default function Header({ go, overlay = false }) {
   return (
     <header className={`top-0 z-40 w-full px-4 py-2 transition-colors sm:px-8 ${overlay ? `fixed ${scrolled ? solid : 'border-b-2 border-transparent'}` : `sticky ${solid}`}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
-        <button onClick={() => go('landing')} className="flex min-h-11 items-center gap-2 rounded-lg" aria-label="Mohar — intro">
+        <button onClick={() => go('landing')} className="flex min-h-11 items-center gap-2 rounded-lg">
           <StampLogo className="h-10 w-10" />
           <span className="display-wide text-xl text-toner">MOHAR</span>
+          <span className="sr-only"> — intro</span>
         </button>
         <div className="flex items-center gap-3">
           <span className="hidden sm:block">

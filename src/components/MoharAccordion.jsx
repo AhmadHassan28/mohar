@@ -35,7 +35,7 @@ export default function MoharAccordion({ onPick }) {
         </h2>
         <p className="mt-3 max-w-[48ch] text-lg">{t('acc_text')}</p>
 
-        <div role="tablist" aria-label={t('acc_title')} className="mt-8 flex h-[min(62svh,520px)] gap-1.5 sm:gap-2">
+        <div className="mt-8 flex h-[min(62svh,520px)] gap-1.5 sm:gap-2">
           {PANELS.map((pn, i) => {
             const on = i === open
             const app = getApplication(pn.key)
@@ -47,8 +47,7 @@ export default function MoharAccordion({ onPick }) {
                 onMouseEnter={() => setPicked(i)}
               >
                 <button
-                  role="tab"
-                  aria-selected={on}
+                  aria-expanded={on}
                   aria-controls={`acc-${pn.key}`}
                   id={`acc-tab-${pn.key}`}
                   onClick={() => setPicked(i)}
@@ -65,7 +64,7 @@ export default function MoharAccordion({ onPick }) {
                 </span>
                 <div
                   id={`acc-${pn.key}`}
-                  role="tabpanel"
+                  role="region"
                   aria-labelledby={`acc-tab-${pn.key}`}
                   hidden={!on}
                   className="relative z-20 flex h-full w-full min-w-[190px] flex-col p-4 sm:p-6"
