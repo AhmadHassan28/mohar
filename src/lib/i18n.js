@@ -1,0 +1,192 @@
+// Tiny i18n: a dictionary + a React context. 'ur' is Roman Urdu for now.
+import { createContext, createElement, useCallback, useContext, useMemo, useState } from 'react'
+
+export const dict = {
+  en: {
+    appName: 'Mohar',
+    tagline: 'Before you hand over papers: name right, copy safe.',
+    nav_home: 'Home', nav_namecheck: 'Name Check', nav_mohar: 'Stamp', nav_diary: 'Diary', nav_landing: 'About',
+    offline_ok: 'Works offline ✓', offline_now: 'Offline — still works ✓',
+    lang_toggle: 'Language',
+
+    // Landing
+    hero_title: 'Who has a copy of your CNIC today?',
+    hero_sub: 'Before you hand over papers: name right, copy safe. Everything stays on your phone, nothing is uploaded.',
+    start: 'Start', try_sample: 'Try a sample',
+    before: 'Before', after: 'After', slider_label: 'Drag to compare plain and stamped copy',
+    problem_title: 'What is the problem?',
+    problem1: 'NADRA has advised against needless photocopies of CNICs because of identity-theft risk.',
+    problem2: 'SIMs have been issued on people’s IDs without their consent.',
+    problem3: 'The French government offers a watermark tool like this; Pakistan had none.',
+    source: 'Source',
+    privacy_title: 'Our privacy promise',
+    privacy_items: ['No upload — images never leave your phone', 'No account, no login', 'We never ask for your CNIC number', 'Works offline after first visit', 'Open source'],
+    github: 'Code on GitHub',
+    honest_title: 'Honestly',
+    honest_text: 'Mohar makes fraud harder, not impossible. Some offices may not accept a watermarked copy — that’s why there is a Light mode. Name Check is not legal advice.',
+    footer_built: 'Built in 72 hours for Banao Express.',
+
+    // Home
+    home_title: 'Where are you handing over papers?',
+    home_sub: 'Pick one. We will prepare the right checks and stamp text.',
+    app_visa: 'Visa', app_hec: 'HEC', app_job: 'Job', app_bank: 'Bank', app_sim: 'SIM', app_rent: 'Rent', app_other: 'Other',
+    step1: 'Step 1', step1_title: 'Name Check', step1_desc: 'Is your name the same on every document? (optional)',
+    step2: 'Step 2', step2_title: 'Stamp your copy', step2_desc: 'Put a purpose + date watermark on your ID photo.',
+    skip: 'Skip', open: 'Open',
+    home_pick_first: 'Choose an application above to begin.',
+
+    // Name check
+    nc_title: 'Name Check',
+    nc_intro: 'Before visa, HEC or a job: is your name written the same on every document?',
+    nc_doc_type: 'Document', nc_name: 'Name (as written)', nc_father: 'Father’s name (as written)',
+    nc_add: 'Add document', nc_remove: 'Remove', nc_check: 'Check', nc_sample: 'Try a sample', nc_clear: 'Clear',
+    nc_reference: 'Reference', nc_name_label: 'Name', nc_father_label: 'Father',
+    nc_all_match: 'Matches the reference ✓',
+    nc_verdict_green: 'Looks consistent.', nc_verdict_yellow: 'Small spelling differences — worth checking.',
+    nc_verdict_orange: 'Clear differences — fix or ask before applying.', nc_verdict_red: 'Big mismatch — likely to cause problems.',
+    nc_ask_title: 'Ask this before your application',
+    nc_ask: [
+      'If spellings differ, ask the office which document they treat as the main one.',
+      'Ask if an affidavit or a “one and the same person” certificate is accepted.',
+      'Keep the newest official document (usually CNIC/passport) as your reference spelling.',
+      'Correcting a record can take weeks — start early.',
+    ],
+    nc_disclaimer: 'This is not legal advice, only a first check.',
+    nc_nothing_saved: 'Nothing is saved; everything stays in this screen.',
+
+    // Mohar
+    mo_title: 'Stamp your copy',
+    mo_front: 'Front', mo_back: 'Back',
+    mo_pick: 'Take / choose photo', mo_sample: 'Try sample',
+    mo_purpose: 'Purpose', mo_recipient: 'Given to (optional)', mo_recipient_ph: 'e.g. ABC Bank Gulberg', mo_date: 'Date',
+    mo_strength: 'Strength', mo_strong: 'Strong', mo_light: 'Light',
+    mo_download_jpg: 'Download JPG', mo_download_pdf: 'Download PDF (A4)',
+    mo_privacy: 'Your photo never leaves this phone. Nothing is uploaded.',
+    mo_empty: 'Add a photo of your ID card (or try the sample).',
+    mo_crop_title: 'Drag the 4 corners onto the card edges',
+    mo_crop_ok: 'Crop looks good', mo_crop_skip: 'Skip', mo_recrop: 'Re-crop', mo_remove: 'Remove',
+    mo_processing: 'Processing…',
+    mo_img_error: 'This picture could not be opened, try another one.',
+    mo_saved_ios: 'File opened — press and hold the image (or use Share) and choose “Save Image”.',
+    mo_saved: 'Saved to downloads and recorded in your Diary.',
+    mo_weak: 'Watermark makes misuse harder, not impossible.',
+
+    // Diary
+    di_title: 'Copy Diary',
+    di_sub: 'Who got a copy of your ID, when, and why. Stored only on this phone.',
+    di_empty: 'No copies recorded yet.',
+    di_delete: 'Delete', di_clear_all: 'Clear all', di_confirm: 'Delete all diary entries?',
+    di_export: 'Export CSV', di_sides_front: 'front', di_sides_both: 'front + back',
+    sim_title: 'SIM check',
+    sim_text: 'Every 3 months, check how many SIMs are registered on your CNIC. PTA’s official service: SMS your CNIC number to 668, or visit cnic.sims.pk.',
+    sim_sms: 'Open SMS app', sim_reminder: 'Set reminder',
+    sim_note: 'Mohar never asks for or sends your CNIC number. You type it yourself in your SMS app.',
+  },
+  ur: {
+    appName: 'Mohar',
+    tagline: 'Kaghaz dene se pehle: naam pakka, copy mehfooz.',
+    nav_home: 'Home', nav_namecheck: 'Naam Check', nav_mohar: 'Mohar', nav_diary: 'Diary', nav_landing: 'Taaruf',
+    offline_ok: 'Offline mein bhi chalti hai ✓', offline_now: 'Offline ho — phir bhi chal rahi hai ✓',
+    lang_toggle: 'Zaban',
+
+    hero_title: 'Tumhari CNIC ki copy aaj kis ke paas hai?',
+    hero_sub: 'Kaghaz dene se pehle: naam pakka, copy mehfooz. Sab kuch tumhare phone mein, koi upload nahi.',
+    start: 'Shuru karo', try_sample: 'Sample try karo',
+    before: 'Pehle', after: 'Baad', slider_label: 'Saada aur mohar wali copy mein farq dekhne ke liye khencho',
+    problem_title: 'Masla kya hai',
+    problem1: 'NADRA ne CNIC ki bila zaroorat photocopy se mana kiya hai (identity theft ka khatra).',
+    problem2: 'Logon ki ID par unki marzi ke baghair SIMs jaari hui hain.',
+    problem3: 'France ki hukoomat aisa watermark tool deti hai; Pakistan mein koi nahi tha.',
+    source: 'Source',
+    privacy_title: 'Privacy ka wada',
+    privacy_items: ['Koi upload nahi — tasveer phone se bahar nahi jati', 'Koi account ya login nahi', 'CNIC number kabhi nahi maanga jata', 'Pehli dafa ke baad offline chalti hai', 'Open source'],
+    github: 'GitHub par code',
+    honest_title: 'Imaandari se',
+    honest_text: 'Mohar fraud ko mushkil banati hai, namumkin nahi. Kuch idare watermark wali copy shayad na lein — is liye Halka mode hai. Naam Check qanooni mashwara nahi.',
+    footer_built: 'Banao Express ke liye 72 ghante mein banaya gaya.',
+
+    home_title: 'Kahan kaghaz de rahe ho?',
+    home_sub: 'Ek chuno. Hum sahi check aur mohar ka text tayyar kar denge.',
+    app_visa: 'Visa', app_hec: 'HEC', app_job: 'Naukri', app_bank: 'Bank', app_sim: 'SIM', app_rent: 'Kiraya', app_other: 'Doosra',
+    step1: 'Qadam 1', step1_title: 'Naam Check', step1_desc: 'Kya har document par naam ek jaisa hai? (zaroori nahi)',
+    step2: 'Qadam 2', step2_title: 'Mohar lagao', step2_desc: 'ID ki tasveer par maqsad + tareekh ki mohar lagao.',
+    skip: 'Chhor do', open: 'Kholo',
+    home_pick_first: 'Shuru karne ke liye upar se ek chuno.',
+
+    nc_title: 'Naam Check',
+    nc_intro: 'Visa, HEC ya naukri se pehle dekho: kya har document par tumhara naam ek jaisa hai?',
+    nc_doc_type: 'Document', nc_name: 'Naam (jaisa likha hai)', nc_father: 'Walid ka naam (jaisa likha hai)',
+    nc_add: 'Document add karo', nc_remove: 'Hatao', nc_check: 'Check karo', nc_sample: 'Sample try karo', nc_clear: 'Saaf karo',
+    nc_reference: 'Buniyad', nc_name_label: 'Naam', nc_father_label: 'Walid',
+    nc_all_match: 'Buniyad se milta hai ✓',
+    nc_verdict_green: 'Sab theek lag raha hai.', nc_verdict_yellow: 'Spelling ke chhote farq — ek dafa check kar lo.',
+    nc_verdict_orange: 'Wazeh farq hai — apply se pehle theek karwao ya poochho.', nc_verdict_red: 'Bara farq — masla ho sakta hai.',
+    nc_ask_title: 'Is application se pehle yeh poochh lena',
+    nc_ask: [
+      'Spelling ka farq ho to idare se poochho ke kaunsa document maana jayega.',
+      'Poochho ke kya affidavit ya "one and the same person" certificate chalega.',
+      'Sab se naya sarkari document (aksar CNIC/passport) wali spelling ko buniyad rakho.',
+      'Record theek karwane mein hafte lag sakte hain — jaldi shuru karo.',
+    ],
+    nc_disclaimer: 'Yeh qanooni mashwara nahi, sirf pehla check hai.',
+    nc_nothing_saved: 'Kuch save nahi hota; sab isi screen tak hai.',
+
+    mo_title: 'Mohar lagao',
+    mo_front: 'Saamne', mo_back: 'Peeche',
+    mo_pick: 'Tasveer lo / chuno', mo_sample: 'Sample try karo',
+    mo_purpose: 'Maqsad', mo_recipient: 'Kis ko de rahe ho (zaroori nahi)', mo_recipient_ph: 'maslan ABC Bank Gulberg', mo_date: 'Tareekh',
+    mo_strength: 'Taqat', mo_strong: 'Strong', mo_light: 'Halka',
+    mo_download_jpg: 'JPG download', mo_download_pdf: 'PDF (A4) download',
+    mo_privacy: 'Aap ki tasveer is phone se bahar nahi jati. Kuch upload nahi hota.',
+    mo_empty: 'Apni ID card ki tasveer lagao (ya sample try karo).',
+    mo_crop_title: '4 kone card ke kinaron par le jao',
+    mo_crop_ok: 'Crop theek hai', mo_crop_skip: 'Skip', mo_recrop: 'Dobara crop', mo_remove: 'Hatao',
+    mo_processing: 'Kaam ho raha hai…',
+    mo_img_error: 'Yeh tasveer khul nahi saki, doosri try karo.',
+    mo_saved_ios: 'File khul gayi — tasveer ko daba kar rakho (ya Share) aur "Save Image" chuno.',
+    mo_saved: 'Download ho gaya aur Diary mein likh diya gaya.',
+    mo_weak: 'Mohar ghalat istemal ko mushkil banati hai, namumkin nahi.',
+
+    di_title: 'Copy Diary',
+    di_sub: 'Kis ko, kab aur kyun copy di. Sirf isi phone mein mehfooz.',
+    di_empty: 'Abhi tak koi copy record nahi hui.',
+    di_delete: 'Mitao', di_clear_all: 'Sab mita do', di_confirm: 'Diary ki saari entries mita dein?',
+    di_export: 'CSV export karo', di_sides_front: 'saamne', di_sides_both: 'saamne + peeche',
+    sim_title: 'SIM check',
+    sim_text: 'Har 3 mahine baad check karo ke tumhari CNIC par kitni SIMs hain. PTA ki official service: apna CNIC number 668 par SMS karo, ya cnic.sims.pk.',
+    sim_sms: 'SMS app kholo', sim_reminder: 'Reminder lagao',
+    sim_note: 'Mohar tumhara CNIC number na maangti hai na bhejti hai. Number tum khud SMS app mein likhoge.',
+  },
+}
+
+const LANG_KEY = 'mohar.lang'
+const I18nContext = createContext(null)
+
+function initialLang() {
+  try {
+    const v = localStorage.getItem(LANG_KEY)
+    if (v === 'en' || v === 'ur') return v
+  } catch {
+    /* ignore */
+  }
+  return 'ur'
+}
+
+export function I18nProvider({ children }) {
+  const [lang, setLangState] = useState(initialLang)
+  const setLang = useCallback((l) => {
+    setLangState(l)
+    try {
+      localStorage.setItem(LANG_KEY, l)
+    } catch {
+      /* ignore */
+    }
+  }, [])
+  const t = useCallback((key) => dict[lang][key] ?? dict.en[key] ?? key, [lang])
+  const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t])
+  return createElement(I18nContext.Provider, { value }, children)
+}
+
+export function useI18n() {
+  return useContext(I18nContext)
+}
