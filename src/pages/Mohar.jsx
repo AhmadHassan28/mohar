@@ -9,6 +9,8 @@ import { addEntry } from '../lib/diary.js'
 import { saveOrShare } from '../lib/download.js'
 import { loadFileImage, loadSampleCanvas } from '../lib/sample.js'
 import { purposeText } from '../lib/purposes.js'
+import { verifyUrl, drawQr } from '../lib/qr.js'
+import { APP_URL } from '../config.js'
 
 const EMPTY = { stage: 'empty', original: null, source: null } // stage: empty | crop | ready
 const SEEDS = { front: 101, back: 202 } // fixed per side so the preview doesn't jump while typing
@@ -26,6 +28,7 @@ export default function Mohar({ app }) {
   const [recipient, setRecipient] = useState('')
   const [dateISO, setDateISO] = useState(todayISO)
   const [strength, setStrength] = useState('strong')
+  const [qrOn, setQrOn] = useState(false) // optional QR → #verify page, off by default
   const [results, setResults] = useState({ front: null, back: null })
   const [anim, setAnim] = useState(null)
   const stampedOnce = useRef({ front: false, back: false })
@@ -56,12 +59,13 @@ export default function Mohar({ app }) {
       const next = {}
       for (const s of ['front', 'back']) {
         const slot = slots[s]
-        next[s] = slot.stage === 'ready' && slot.source ? applyWatermark(slot.source, { purpose, date, recipient, strength, seed: SEEDS[s] }) : null
+        const qr = qrOn ? verifyUrl(APP_URL, { purpose, date, recipient }) : null
+        next[s] = slot.stage === 'ready' && slot.source ? applyWatermark(slot.source, { purpose, date, recipient, strength, seed: SEEDS[s], qr, drawQr }) : null
       }
       setResults(next)
     }, 150)
     return () => clearTimeout(id)
-  }, [slots, purpose, date, recipient, strength])
+  }, [slots, purpose, date, recipient, strength, qrOn])
 
   // Copy the active side's result into the visible preview canvas.
   useEffect(() => {
@@ -271,6 +275,23 @@ export default function Mohar({ app }) {
               </button>
             ))}
           </div>
+        </div>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="label" id="qr-label">
+              {t('mo_qr')}
+            </p>
+            <p className="text-sm text-toner/70">{t('mo_qr_help')}</p>
+          </div>
+          <button
+            role="switch"
+            aria-checked={qrOn}
+            aria-labelledby="qr-label"
+            onClick={() => setQrOn((v) => !v)}
+            className={`relative mt-1 h-8 w-14 shrink-0 rounded-full border-2 transition-colors ${qrOn ? 'border-ink bg-ink' : 'border-toner/30 bg-paper'}`}
+          >
+            <span className={`absolute top-0.5 left-0.5 h-6 w-6 rounded-full shadow transition-transform ${qrOn ? 'translate-x-6 bg-paper' : 'bg-toner/40'}`} />
+          </button>
         </div>
         <p className="text-xs text-toner/65">{t('mo_weak')}</p>
       </section>

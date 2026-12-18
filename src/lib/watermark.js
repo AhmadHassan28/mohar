@@ -115,7 +115,7 @@ function sourceSize(src) {
  * options: { purpose, date, recipient?, strength: 'strong'|'light', seed?, createCanvas? }
  */
 export function applyWatermark(source, options = {}) {
-  const { purpose, recipient, strength = 'strong', seed = 20251, createCanvas } = options
+  const { purpose, recipient, strength = 'strong', seed = 20251, createCanvas, qr = null, drawQr = null } = options
   const date = options.date || todayDMY()
   const { w, h } = sourceSize(source)
   const { width, height } = fitSize(w, h, 1600)
@@ -160,14 +160,23 @@ export function applyWatermark(source, options = {}) {
   }
   ctx.restore()
 
-  // 4) a small solid label in the bottom-right corner
+  // 4) a small solid label in the bottom-right corner (or left of the QR)
   const label = `MOHAR • ${date}`
   const fs = Math.max(12, Math.round(Math.min(width, height) / 26))
   ctx.save()
   ctx.font = `800 ${fs}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`
   const lw = ctx.measureText(label).width || fs * label.length * 0.6
   const pad = fs * 0.45
-  const bx = width - lw - pad * 2 - fs * 0.5
+  // 5) optional QR (drawn on a white square so phones can read it); the
+  //    label then moves to its left
+  let qrW = 0
+  if (qr && drawQr) {
+    const box = Math.round(Math.min(width, height) * 0.24)
+    const m = Math.round(fs * 0.5)
+    drawQr(ctx, qr, width - box - m, height - box - m, box)
+    qrW = box + m
+  }
+  const bx = width - qrW - lw - pad * 2 - fs * 0.5
   const by = height - fs - pad * 2 - fs * 0.5
   ctx.globalAlpha = 0.92
   ctx.fillStyle = STAMP_RED
