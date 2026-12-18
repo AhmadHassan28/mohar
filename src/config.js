@@ -1,2 +1,2 @@
-// Change this to your own GitHub repo URL after you push.
-export const GITHUB_URL = 'https://github.com/YOUR-USERNAME/mohar'
+// Public link shown on the Landing page ("Code on GitHub").
+export const GITHUB_URL = 'https://github.com/AhmadHassan28/mohar'
