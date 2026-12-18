@@ -19,9 +19,9 @@ export default function BottomNav({ route, go }) {
               <button
                 onClick={() => go(it.key)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? 'text-ink' : 'text-toner/60'}`}
+                className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-xs short:min-h-11 short:flex-row short:gap-2 font-semibold ${active ? 'text-ink' : 'text-toner/60'}`}
               >
-                <span aria-hidden="true" className={`mb-0.5 h-1 w-8 rounded-full ${active ? 'bg-ink' : 'bg-transparent'}`} />
+                <span aria-hidden="true" className={`mb-0.5 h-1 w-8 rounded-full short:hidden ${active ? 'bg-ink' : 'bg-transparent'}`} />
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={it.icon} />
                 </svg>

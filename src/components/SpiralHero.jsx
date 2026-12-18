@@ -92,7 +92,7 @@ export default function SpiralHero() {
         {/* headline: a paper label in the eye of the spiral */}
         <div className="absolute inset-x-0 top-[52%] z-20 mx-auto w-fit max-w-[min(86vw,760px)] -translate-y-1/2 px-2 text-center" style={{ opacity: 1 - titleOut, transform: `translateY(-50%) scale(${1 - titleOut * 0.08})` }}>
           <p className="mx-auto w-fit rounded-full bg-ink px-3 py-1 text-sm font-bold text-paper">{t('story_hero_kicker')}</p>
-          <h1 id="story-h" className="display mt-3 bg-manila/90 px-2 text-[clamp(2.5rem,8.4vw,6.6rem)] leading-[0.92] text-toner [box-decoration-break:clone]">
+          <h1 id="story-h" className="display mt-3 bg-manila/90 px-2 text-[clamp(2.5rem,8.4vw,6.6rem)] leading-[0.92] short:text-[2.4rem] text-toner [box-decoration-break:clone]">
             {t('story_hero')}
           </h1>
           <p className="mt-3 flex items-center justify-center gap-2 font-bold text-ink" style={{ opacity: 1 - seg(p, 0.02, 0.1) }}>
@@ -105,7 +105,7 @@ export default function SpiralHero() {
 
         {/* captions: a strip near the bottom, above the tab bar */}
         {!reduced && (
-          <div className="absolute inset-x-0 bottom-24 z-30 px-4 sm:bottom-10">
+          <div className="absolute inset-x-0 bottom-24 z-30 px-4 sm:bottom-10 short:bottom-12">
             <div
               className="mx-auto max-w-[34ch] rounded-2xl bg-raat px-4 pt-2.5 pb-3 text-center text-paper shadow-[3px_4px_0_rgba(27,18,54,.2)] transition-opacity duration-300"
               style={{ opacity: caption ? 1 : 0 }}
@@ -116,7 +116,7 @@ export default function SpiralHero() {
                   <span key={k} className={`h-1.5 rounded-full transition-all duration-300 ${k === step ? 'w-6 bg-haldi' : k < step ? 'w-1.5 bg-paper/70' : 'w-1.5 bg-paper/25'}`} />
                 ))}
               </span>
-              <p key={caption} className="text-[clamp(1.05rem,2.6vw,1.45rem)] leading-snug font-bold motion-safe:animate-[cap_420ms_cubic-bezier(.2,.8,.2,1)]">
+              <p key={caption} className="text-[clamp(1.05rem,2.6vw,1.45rem)] short:text-sm leading-snug font-bold motion-safe:animate-[cap_420ms_cubic-bezier(.2,.8,.2,1)]">
                 {caption}
               </p>
             </div>

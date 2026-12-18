@@ -303,7 +303,7 @@ export default function Mohar({ app }) {
       )}
 
       {/* Sticky download bar above the bottom nav */}
-      <div className="fixed inset-x-0 bottom-16 z-20 border-t border-toner/20 bg-paper/95 px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="fixed inset-x-0 bottom-16 z-20 short:bottom-11 short:py-1 border-t border-toner/20 bg-paper/95 px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur">
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-2 text-sm">
           <button className="btn-ghost" onClick={downloadJPG} disabled={!results[side] || busy}>
             ⬇ {t('mo_download_jpg')}

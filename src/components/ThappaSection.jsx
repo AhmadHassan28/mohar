@@ -66,8 +66,8 @@ export default function ThappaSection() {
 
   return (
     <section ref={ref} className="relative bg-manila" style={{ height: '300svh' }} aria-labelledby="th-h">
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-4 pt-20 pb-24 sm:px-16">
-        <h2 id="th-h" className="display relative z-10 mx-auto max-w-6xl self-stretch text-[clamp(2.2rem,7vw,5rem)]">
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-4 pt-20 pb-24 sm:px-16 short:pt-12 short:pb-12">
+        <h2 id="th-h" className="display relative z-10 mx-auto max-w-6xl shrink-0 self-stretch text-[clamp(2.2rem,7vw,5rem)] short:text-[2rem]">
           {t('th_title')}
         </h2>
         <div className="absolute inset-0">
@@ -86,7 +86,7 @@ export default function ThappaSection() {
                 <span key={k} className={`h-1.5 rounded-full transition-all duration-300 ${k === beat ? 'w-6 bg-haldi' : k < beat ? 'w-1.5 bg-paper/70' : 'w-1.5 bg-paper/25'}`} />
               ))}
             </span>
-            <p key={beat} className="text-[clamp(1.05rem,2.6vw,1.45rem)] leading-snug font-bold motion-safe:animate-[cap_420ms_cubic-bezier(.2,.8,.2,1)]">
+            <p key={beat} className="text-[clamp(1.05rem,2.6vw,1.45rem)] leading-snug short:text-sm font-bold motion-safe:animate-[cap_420ms_cubic-bezier(.2,.8,.2,1)]">
               {steps[beat]}
             </p>
           </div>

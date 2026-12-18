@@ -1,7 +1,9 @@
+import { useLayoutEffect, useRef } from 'react'
 import { useI18n } from '../lib/i18n.js'
 import { useScrollProgress, usePrefersReducedMotion } from '../hooks/useScrollProgress.js'
 import { useSampleImages } from '../hooks/useSampleImages.js'
 import { seg, lerp, easeOut, easeIn } from '../lib/scroll.js'
+import { stackLabels } from '../lib/labels.js'
 
 /*
   Exploded view: the card tips over and its parts lift off as labelled
@@ -35,17 +37,16 @@ function crop(src, { x, y, w, h }) {
   }
 }
 
-function Label({ title, text, show, tone = 'toner', left = '100%' }) {
-  // sits at the right edge of its layer, turned back to face the viewer
+// Labels are flat (not in the 3D scene): each one sits in a column to the
+// right of the card, and a leader line joins it to its layer. Their places are
+// worked out every frame in placeLabels(), so they never sit on top of each
+// other however the layers line up on screen.
+function Label({ title, text, tone, innerRef }) {
   return (
-    <div
-      className="pointer-events-none absolute top-1/2 flex items-center"
-      style={{ left, opacity: show, transform: `translateY(-50%) rotateZ(var(--rz-inv)) rotateX(var(--rx-inv))`, transformOrigin: 'left center' }}
-    >
-      <span className={`h-0.5 w-[clamp(14px,5vw,48px)] ${tone === 'seal' ? 'bg-seal' : 'bg-toner'}`} />
-      <span className={`ml-1 rounded-lg px-2 py-1 text-left leading-tight whitespace-nowrap ${tone === 'seal' ? 'bg-seal text-paper' : 'bg-toner text-paper'}`}>
+    <div ref={innerRef} className="pointer-events-none absolute top-0 left-0 opacity-0 will-change-transform">
+      <span className={`block max-w-[min(15rem,42vw)] rounded-lg px-2 py-1 text-left leading-tight ${tone === 'seal' ? 'bg-seal text-paper' : 'bg-toner text-paper'}`}>
         <b className="block text-[clamp(.72rem,2.6vw,1rem)]">{title}</b>
-        <span className="hidden text-[clamp(.62rem,2.2vw,.85rem)] opacity-80 sm:block">{text}</span>
+        <span className="hidden text-[clamp(.62rem,2.2vw,.85rem)] opacity-80 sm:block short:hidden">{text}</span>
       </span>
     </div>
   )
@@ -66,23 +67,62 @@ export default function ExplodedCard() {
   const rz = -32 * tip
   const lift = (i) => easeOut(seg(p, 0.2 + i * 0.075, 0.29 + i * 0.075)) * (1 - close)
   const drop = easeOut(seg(p, 0.54, 0.68))
-  const gap = 'clamp(40px, 10.5vw, 66px)'
+  // the gap between layers also shrinks on short screens so the stack fits
+  const gap = 'min(10.5vw, 62px, 6.2svh)'
   const layerNow = p >= 0.2 && p < 0.5 ? Math.min(3, Math.floor((p - 0.2) / 0.075)) : -1
   const caption = p < 0.2 ? t('ex_c1') : layerNow >= 0 ? null : p < 0.74 ? t('ex_c2') : t('story_c5')
   const captionKey = caption ?? 'layer' + layerNow
-  const vars = { '--rx-inv': `${-rx}deg`, '--rz-inv': `${-rz}deg` }
+  const stageRef = useRef(null)
+  const lineRefs = useRef([])
+  const partRefs = useRef([])
+  const labelRefs = useRef([])
+  const shows = [0, 1, 2, 3].map(lift).concat(drop * (1 - close))
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    const S = stage.getBoundingClientRect()
+    const items = []
+    shows.forEach((show, i) => {
+      const lab = labelRefs.current[i]
+      const part = partRefs.current[i]
+      if (!lab || !part) return
+      if (show < 0.02) {
+        lab.style.opacity = 0
+        lineRefs.current[i]?.setAttribute('d', '')
+        return
+      }
+      const r = part.getBoundingClientRect()
+      // the Mohar sheet is the whole card: point at its upper right part
+      const y = i === 4 ? r.top + r.height * 0.3 : r.top + r.height / 2
+      items.push({ i, show, lab, ax: r.right - r.width * 0.12 - S.left, y: y - S.top, h: lab.offsetHeight, w: lab.offsetWidth })
+    })
+    const pad = 8
+    const colX = Math.min(Math.max(0, ...items.map((it) => it.ax)) + Math.min(48, S.width * 0.06), S.width - Math.max(0, ...items.map((it) => it.w)) - pad)
+    stackLabels(items, { top: pad, bottom: S.height - pad })
+    for (const it of items) {
+      it.lab.style.opacity = it.show
+      it.lab.style.transform = `translate(${colX}px, ${it.top}px)`
+      const ly = it.top + it.h / 2
+      const line = lineRefs.current[it.i]
+      if (line) {
+        line.setAttribute('d', `M${it.ax} ${it.y}L${colX - 4} ${ly}`)
+        line.style.opacity = it.show
+      }
+    }
+  })
 
   return (
     <section ref={ref} className="relative bg-paper" style={{ height: reduced ? 'auto' : '340svh' }} aria-labelledby="ex-h">
-      <div className={`${reduced ? 'py-20' : 'sticky top-0 h-[100svh]'} flex flex-col overflow-hidden px-4 pt-20 pb-24 sm:px-16`}>
-        <h2 id="ex-h" className="display mx-auto max-w-6xl self-stretch text-[clamp(2.2rem,7vw,5rem)] leading-[0.95]">
+      <div className={`${reduced ? 'py-20' : 'sticky top-0 h-[100svh]'} flex flex-col overflow-hidden px-4 pt-20 pb-24 sm:px-16 short:pt-12 short:pb-12`}>
+        <h2 id="ex-h" className="display relative z-10 mx-auto max-w-6xl shrink-0 self-stretch text-[clamp(2.2rem,7vw,5rem)] short:text-[2rem] leading-[0.95]">
           {t('ex_title')}
         </h2>
 
-        <div className={`relative flex flex-1 items-center justify-center ${reduced ? 'my-10' : ''}`} style={{ perspective: '1400px' }}>
+        <div ref={stageRef} className={`relative flex min-h-0 flex-1 items-center justify-center ${reduced ? 'my-10 min-h-[60svh]' : ''}`} style={{ perspective: '1400px' }}>
           <div
-            className="relative w-[min(54vw,440px)] -translate-x-[26%] sm:w-[min(38vw,520px)] sm:-translate-x-[18%]"
-            style={{ aspectRatio: `${W} / ${H}`, transformStyle: 'preserve-3d', transform: `rotateX(${rx}deg) rotateZ(${rz}deg)`, ...vars }}
+            className="relative mt-[18%] w-[min(54vw,440px,46svh)] sm:mt-[6%] -translate-x-[26%] sm:w-[min(36vw,520px,50svh)] sm:-translate-x-[24%]"
+            style={{ aspectRatio: `${W} / ${H}`, transformStyle: 'preserve-3d', transform: `rotateX(${rx}deg) rotateZ(${rz}deg)` }}
           >
             {imgs && (
               <>
@@ -95,6 +135,7 @@ export default function ExplodedCard() {
                 {PARTS.map((r, i) => (
                   <div
                     key={'p' + i}
+                    ref={(el) => (partRefs.current[i] = el)}
                     className="absolute rounded-md"
                     style={{
                       ...crop(imgs.plain, r),
@@ -103,11 +144,11 @@ export default function ExplodedCard() {
                       boxShadow: lift(i) > 0.05 ? '0 10px 18px rgba(27,18,54,.25)' : 'none',
                     }}
                   >
-                    <Label title={layers[i][0]} text={layers[i][1]} show={lift(i)} left={`${((W - r.x) / r.w) * 100}%`} />
                   </div>
                 ))}
                 {/* the Mohar layer */}
                 <div
+                  ref={(el) => (partRefs.current[4] = el)}
                   className="absolute inset-0 rounded-[10px]"
                   style={{
                     transformStyle: 'preserve-3d',
@@ -117,14 +158,23 @@ export default function ExplodedCard() {
                     transform: `translateZ(calc(${gap} * ${lerp(6.4, 5.2, drop) * (1 - close)}))`,
                     outline: drop > 0 && close < 1 ? `2px dashed rgba(190,42,31,${0.6 * (1 - close)})` : 'none',
                   }}
-                >
-                  <div className="absolute top-[40%] left-0 h-0 w-full" style={{ transformStyle: 'preserve-3d' }}>
-                    <Label title={mTitle} text={mText} show={drop * (1 - close)} tone="seal" />
-                  </div>
-                </div>
+                />
               </>
             )}
           </div>
+          {!reduced && (
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <svg className="absolute inset-0 h-full w-full overflow-visible">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <path key={i} ref={(el) => (lineRefs.current[i] = el)} fill="none" stroke={i === 4 ? '#c9381f' : '#1b1236'} strokeWidth="1.5" />
+                ))}
+              </svg>
+              {layers.map(([a, b], i) => (
+                <Label key={a} title={a} text={b} innerRef={(el) => (labelRefs.current[i] = el)} />
+              ))}
+              <Label title={mTitle} text={mText} tone="seal" innerRef={(el) => (labelRefs.current[4] = el)} />
+            </div>
+          )}
         </div>
 
         {/* the same labels for screen readers (and shown when motion is reduced) */}
@@ -139,8 +189,8 @@ export default function ExplodedCard() {
           </li>
         </ul>
 
-        <div className="mx-auto min-h-[5.5rem] max-w-[36ch] rounded-2xl bg-raat px-4 py-3 text-center text-paper shadow-[3px_4px_0_rgba(27,18,54,.2)]" aria-hidden="true">
-          <p key={captionKey} className="text-[clamp(1.05rem,2.6vw,1.45rem)] leading-snug font-bold motion-safe:animate-[cap_420ms_cubic-bezier(.2,.8,.2,1)]">
+        <div className="mx-auto min-h-[5.5rem] max-w-[36ch] shrink-0 short:max-w-[52ch] short:min-h-0 short:py-1.5 rounded-2xl bg-raat px-4 py-3 text-center text-paper shadow-[3px_4px_0_rgba(27,18,54,.2)]" aria-hidden="true">
+          <p key={captionKey} className="text-[clamp(1.05rem,2.6vw,1.45rem)] short:text-sm leading-snug font-bold motion-safe:animate-[cap_420ms_cubic-bezier(.2,.8,.2,1)]">
             {caption ?? (
               <>
                 <span className="text-haldi">{layers[layerNow][0]}</span>

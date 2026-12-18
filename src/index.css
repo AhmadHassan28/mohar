@@ -5,6 +5,9 @@
    (the violet ink of an attestation stamp), its own deep night tone for
    dark sections, a warm paper cream, and the red of the mohar as the only
    loud accent. Haldi and green are small helpers, never section colours. */
+/* phones turned sideways: very little height, so chrome gets compact */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+
 @theme {
   --color-manila: #f6ead3;       /* kaghaz — page background */
   --color-manila-deep: #ead7b4;  /* folds, rules, quiet panels */
