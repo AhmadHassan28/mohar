@@ -7,8 +7,9 @@ import NameCheck from './pages/NameCheck.jsx'
 import Mohar from './pages/Mohar.jsx'
 import Diary from './pages/Diary.jsx'
 import Verify from './pages/Verify.jsx'
+import Khatra from './pages/Khatra.jsx'
 
-export const ROUTES = ['landing', 'home', 'namecheck', 'mohar', 'diary', 'verify']
+export const ROUTES = ['landing', 'home', 'namecheck', 'mohar', 'diary', 'verify', 'khatra']
 
 function readRoute() {
   const r = window.location.hash.replace(/^#/, '').split('?')[0]
@@ -53,6 +54,7 @@ export default function App() {
           {route === 'mohar' && <Mohar app={app} />}
           {route === 'diary' && <Diary app={app} />}
           {route === 'verify' && <Verify app={app} />}
+          {route === 'khatra' && <Khatra app={app} />}
         </main>
       )}
       <BottomNav route={route} go={go} />

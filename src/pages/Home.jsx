@@ -45,6 +45,16 @@ export default function Home({ app }) {
           </li>
         </ol>
       )}
+
+      <button onClick={() => app.go('khatra')} className="card flex w-full items-center gap-4 border-2 border-seal/30 text-left">
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-bold">{t('kh_entry_title')}</span>
+          <span className="block text-toner/75">{t('kh_entry_text')}</span>
+        </span>
+        <span aria-hidden="true" className="shrink-0 rounded-full bg-seal px-3 py-2 text-sm font-bold text-paper">
+          {t('kh_entry_btn')}
+        </span>
+      </button>
     </div>
   )
 }

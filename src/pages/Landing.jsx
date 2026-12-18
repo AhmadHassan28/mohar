@@ -128,6 +128,20 @@ export default function Landing({ app }) {
       <ThappaSection />
       <MoharAccordion onPick={pick} />
       <CompareDrag />
+
+      <section className="bg-seal-soft px-4 py-16 sm:px-16" aria-labelledby="kh-entry-h">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-[46ch]">
+            <h2 id="kh-entry-h" className="display text-[clamp(2rem,6vw,3.6rem)] text-toner">
+              {t('kh_entry_title')}
+            </h2>
+            <p className="mt-2 text-lg text-toner/80">{t('kh_entry_text')}</p>
+          </div>
+          <button className="btn-stamp shrink-0 px-6" onClick={() => app.go('khatra')}>
+            {t('kh_entry_btn')}
+          </button>
+        </div>
+      </section>
       <NameChapter />
       <DiaryChapter />
 
