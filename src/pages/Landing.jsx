@@ -2,7 +2,11 @@ import { useI18n } from '../lib/i18n.js'
 import { useScrollProgress, usePrefersReducedMotion } from '../hooks/useScrollProgress.js'
 import { seg, lerp } from '../lib/scroll.js'
 import { compareNames } from '../lib/names.js'
-import StoryStage, { Ctas } from '../components/StoryStage.jsx'
+import SpiralHero from '../components/SpiralHero.jsx'
+import ExplodedCard from '../components/ExplodedCard.jsx'
+import CompareDrag from '../components/CompareDrag.jsx'
+import MoharAccordion from '../components/MoharAccordion.jsx'
+import InkButton from '../components/InkButton.jsx'
 import InkStamp from '../components/InkStamp.jsx'
 import ScoreRing, { SEVERITY_CLASS } from '../components/ScoreRing.jsx'
 import { GITHUB_URL } from '../config.js'
@@ -74,7 +78,7 @@ function DiaryChapter() {
   const p = reduced ? 1 : raw
   const rows = t('diary_rows')
   return (
-    <section ref={ref} className="bg-toner py-20 text-paper" aria-labelledby="diary-h">
+    <section ref={ref} className="bg-ink py-20 text-paper" aria-labelledby="diary-h">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-[1fr_1.1fr] sm:items-center sm:px-16">
         <div>
           <h2 id="diary-h" className="display text-[clamp(2.2rem,6vw,4.4rem)]">
@@ -112,10 +116,16 @@ export default function Landing({ app }) {
     app.setPendingSample(true)
     app.go('mohar')
   }
+  const pick = (key) => {
+    app.setApplication(key)
+    app.go('mohar')
+  }
   return (
     <div>
-      <StoryStage onStart={start} onSample={trySample} />
-
+      <SpiralHero />
+      <ExplodedCard />
+      <MoharAccordion onPick={pick} />
+      <CompareDrag />
       <NameChapter />
       <DiaryChapter />
 
@@ -166,16 +176,21 @@ export default function Landing({ app }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-24 text-center sm:px-16" aria-labelledby="cta-h">
-        <InkStamp className="mx-auto h-auto w-28 rotate-[-10deg]" />
+      <section className="bg-seal px-4 pt-24 pb-36 text-center text-paper sm:px-16" aria-labelledby="cta-h">
+        <InkStamp color="#FBFAF6" className="mx-auto h-auto w-28 rotate-[-10deg]" />
         <h2 id="cta-h" className="display mx-auto mt-6 max-w-[16ch] text-[clamp(2.4rem,7vw,5rem)]">
           {t('cta_title')}
         </h2>
-        <div className="flex justify-center">
-          <Ctas onStart={start} onSample={trySample} t={t} />
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <InkButton className="btn bg-toner px-6 text-paper" onClick={start}>
+            {t('start')}
+          </InkButton>
+          <button className="btn border-2 border-paper text-paper" onClick={trySample}>
+            {t('try_sample')}
+          </button>
         </div>
-        <p className="mx-auto mt-10 max-w-[40ch] text-toner/75">{t('signoff')}</p>
-        <p className="mt-6 text-sm text-toner/60">{t('footer_built')}</p>
+        <p className="mx-auto mt-10 max-w-[40ch] text-paper/85">{t('signoff')}</p>
+        <p className="mt-6 text-sm text-paper/70">{t('footer_built')}</p>
       </section>
     </div>
   )

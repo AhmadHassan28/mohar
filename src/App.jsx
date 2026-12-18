@@ -42,7 +42,7 @@ export default function App() {
     <div className="flex min-h-dvh flex-col">
       <Header go={go} overlay={landing} />
       {landing ? (
-        <main className="flex-1 pb-20">
+        <main className="flex-1">
           <Landing app={app} />
         </main>
       ) : (
