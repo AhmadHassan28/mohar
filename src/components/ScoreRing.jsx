@@ -30,8 +30,8 @@ export default function ScoreRing({ score, size = 132 }) {
 }
 
 export const SEVERITY_CLASS = {
-  green: 'bg-green-100 text-green-900 border-green-300',
+  green: 'bg-tag-soft text-tag border-tag/30',
   yellow: 'bg-yellow-100 text-yellow-900 border-yellow-300',
   orange: 'bg-orange-100 text-orange-900 border-orange-300',
-  red: 'bg-red-100 text-red-900 border-red-300',
+  red: 'bg-seal-soft text-seal-dark border-seal/30',
 }

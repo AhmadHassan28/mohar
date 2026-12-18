@@ -10,7 +10,7 @@ const ITEMS = [
 export default function BottomNav({ route, go }) {
   const { t } = useI18n()
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-toner bg-paper pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto grid max-w-3xl grid-cols-4">
         {ITEMS.map((it) => {
           const active = route === it.key
@@ -19,8 +19,9 @@ export default function BottomNav({ route, go }) {
               <button
                 onClick={() => go(it.key)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? 'text-stamp' : 'text-black/60'}`}
+                className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold ${active ? 'text-ink' : 'text-toner/60'}`}
               >
+                <span aria-hidden="true" className={`mb-0.5 h-1 w-8 rounded-full ${active ? 'bg-ink' : 'bg-transparent'}`} />
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={it.icon} />
                 </svg>

@@ -15,7 +15,7 @@ export default function OfflineBadge() {
     }
   }, [])
   return (
-    <p role="status" className={`mt-1 text-xs font-medium ${online ? 'text-brand/80' : 'text-stamp'}`}>
+    <p role="status" className={`text-xs font-bold ${online ? 'text-tag' : 'text-seal-dark'}`}>
       {online ? t('offline_ok') : t('offline_now')}
     </p>
   )

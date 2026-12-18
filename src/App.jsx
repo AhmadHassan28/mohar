@@ -36,17 +36,23 @@ export default function App() {
   }, [])
 
   const app = { route, go, application, setApplication, pendingSample, setPendingSample, nameRows, setNameRows }
+  const landing = route === 'landing'
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col">
-      <Header go={go} />
-      <main className="flex-1 px-4 pt-3 pb-40">
-        {route === 'landing' && <Landing app={app} />}
-        {route === 'home' && <Home app={app} />}
-        {route === 'namecheck' && <NameCheck app={app} />}
-        {route === 'mohar' && <Mohar app={app} />}
-        {route === 'diary' && <Diary app={app} />}
-      </main>
+    <div className="flex min-h-dvh flex-col">
+      <Header go={go} overlay={landing} />
+      {landing ? (
+        <main className="flex-1 pb-20">
+          <Landing app={app} />
+        </main>
+      ) : (
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-4 pb-44">
+          {route === 'home' && <Home app={app} />}
+          {route === 'namecheck' && <NameCheck app={app} />}
+          {route === 'mohar' && <Mohar app={app} />}
+          {route === 'diary' && <Diary app={app} />}
+        </main>
+      )}
       <BottomNav route={route} go={go} />
     </div>
   )

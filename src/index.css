@@ -1,78 +1,101 @@
 @import 'tailwindcss';
 
+/* ── Mohar brand tokens ─────────────────────────────────────────────
+   The world of a photostat shop and a government office:
+   manila file covers, photocopy toner, violet attestation ink, red seal. */
 @theme {
-  --color-brand: #0f5132;
-  --color-brand-dark: #0a3a24;
-  --color-brand-soft: #e3f1e9;
-  --color-stamp: #b42318;
-  --color-stamp-soft: #fdecea;
-  --color-paper: #fbf8f1;
-  --color-ink: #1c2420;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-manila: #e6d8ae;       /* file cover — page background */
+  --color-manila-deep: #d6c58f;  /* folds, rules on manila */
+  --color-paper: #fbfaf6;        /* photostat paper — sheets/cards */
+  --color-toner: #1c1b22;        /* photocopy black — text */
+  --color-ink: #4127b0;          /* attestation-stamp violet — actions */
+  --color-ink-soft: #e4ddfa;
+  --color-seal: #be2a1f;         /* laal mohar — the stamp itself, warnings */
+  --color-seal-dark: #a3231a;    /* seal red for small text on manila */
+  --color-seal-soft: #f8e3df;
+  --color-tag: #1e6a45;          /* green file tag — verified / ok */
+  --color-tag-soft: #dcefe3;
+
+  /* keep old names working inside pages */
+  --color-brand: #4127b0;
+  --color-brand-dark: #301b8c;
+  --color-brand-soft: #e4ddfa;
+  --color-stamp: #be2a1f;
+  --color-stamp-soft: #f8e3df;
+  --color-ink-text: #1c1b22;
+
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', serif;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 body {
-  @apply bg-paper text-ink font-sans antialiased;
+  background-color: var(--color-manila);
+  /* faint photocopy grain, generated inline — no network */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .13 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--color-toner);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-:focus-visible {
-  outline: 3px solid #b42318;
-  outline-offset: 2px;
-  border-radius: 6px;
-}
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 8px; }
+
+/* Display type: Archivo's width axis. Condensed = official form header,
+   expanded = the rubber stamp. */
+.display { font-family: var(--font-display); font-variation-settings: 'wdth' 72; font-weight: 800; letter-spacing: -0.01em; line-height: 0.95; }
+.display-wide { font-family: var(--font-display); font-variation-settings: 'wdth' 125; font-weight: 900; letter-spacing: 0.02em; }
+.urdu { font-family: var(--font-urdu); line-height: 2.1; }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-base font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-bold transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white shadow-sm hover:bg-brand-dark;
+  @apply btn bg-ink text-paper hover:bg-brand-dark;
+  box-shadow: 0 3px 0 #2a1880;
 }
 @utility btn-stamp {
-  @apply btn bg-stamp text-white shadow-sm hover:brightness-95;
+  @apply btn bg-seal text-paper hover:brightness-95;
+  box-shadow: 0 3px 0 #8a1d15;
 }
 @utility btn-ghost {
-  @apply btn border border-brand/25 bg-white text-brand hover:bg-brand-soft;
+  @apply btn border-2 border-toner/80 bg-paper text-toner hover:bg-white;
 }
+/* A photostat sheet lying on the manila file */
 @utility card {
-  @apply rounded-2xl border border-black/5 bg-white p-4 shadow-sm;
+  @apply rounded-[14px] border border-toner/10 bg-paper p-4;
+  box-shadow: 0 1px 0 rgba(28, 27, 34, 0.06), 3px 4px 0 rgba(28, 27, 34, 0.07);
 }
 @utility field {
-  @apply block w-full min-h-11 rounded-xl border border-black/15 bg-white px-3 py-2 text-base text-ink placeholder:text-black/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+  @apply block w-full min-h-12 rounded-xl border-2 border-toner/15 bg-white px-3 py-2 text-base text-toner placeholder:text-toner/40 focus:border-ink focus:outline-none;
 }
 @utility label {
-  @apply mb-1 block text-sm font-medium text-black/70;
+  @apply mb-1 block text-sm font-bold text-toner/75;
 }
 @utility chip {
-  @apply inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition;
+  @apply inline-flex min-h-11 items-center rounded-full border-2 px-4 text-sm font-bold transition;
 }
 
-/* Stamp drop animation (Prompt 8) */
+/* In-app stamp drop (when a watermark is first applied) */
 @keyframes stamp-drop {
-  0% { transform: translate(-50%, -50%) scale(1.4) rotate(-22deg); opacity: 0; }
+  0% { transform: translate(-50%, -50%) scale(1.5) rotate(-24deg); opacity: 0; }
   60% { opacity: 1; }
   100% { transform: translate(-50%, -50%) scale(1) rotate(-12deg); opacity: 1; }
 }
-@keyframes stamp-fade {
-  0%, 70% { opacity: 1; }
-  100% { opacity: 0; }
-}
+@keyframes stamp-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes shake {
   0%, 100% { transform: translate(0, 0); }
   25% { transform: translate(-3px, 2px); }
   50% { transform: translate(3px, -2px); }
   75% { transform: translate(-2px, -1px); }
 }
-.stamp-drop {
-  animation: stamp-drop 350ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards, stamp-fade 1400ms ease-out 350ms forwards;
-}
-.shake {
-  animation: shake 220ms ease-out 330ms 1;
-}
+.stamp-drop { animation: stamp-drop 350ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards, stamp-fade 1400ms ease-out 350ms forwards; }
+.shake { animation: shake 220ms ease-out 330ms 1; }
 @media (prefers-reduced-motion: reduce) {
   .stamp-drop { animation: stamp-fade 900ms ease-out forwards; transform: translate(-50%, -50%) rotate(-12deg); }
   .shake { animation: none; }
 }
+
+@keyframes cap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

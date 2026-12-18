@@ -162,17 +162,17 @@ export default function Mohar({ app }) {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-extrabold text-brand">{t('mo_title')}</h1>
+      <h1 className="display text-4xl text-toner">{t('mo_title')}</h1>
 
       {/* Front / Back tabs */}
-      <div role="tablist" aria-label="Card side" className="grid grid-cols-2 gap-1 rounded-xl bg-black/5 p-1">
+      <div role="tablist" aria-label="Card side" className="grid grid-cols-2 gap-1 rounded-xl bg-toner/5 p-1">
         {['front', 'back'].map((s) => (
           <button
             key={s}
             role="tab"
             aria-selected={side === s}
             onClick={() => setSide(s)}
-            className={`min-h-11 rounded-lg font-semibold ${side === s ? 'bg-white text-brand shadow' : 'text-black/60'}`}
+            className={`min-h-11 rounded-lg font-semibold ${side === s ? 'bg-white text-brand shadow' : 'text-toner/65'}`}
           >
             {t(s === 'front' ? 'mo_front' : 'mo_back')} {slots[s].stage === 'ready' ? '✓' : ''}
           </button>
@@ -183,7 +183,7 @@ export default function Mohar({ app }) {
       <section className="card p-3" aria-live="polite">
         {slot.stage === 'empty' && (
           <div className="flex aspect-[856/540] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-brand/30 p-4 text-center">
-            <p className="text-black/70">{t('mo_empty')}</p>
+            <p className="text-toner/75">{t('mo_empty')}</p>
             <div className="flex flex-wrap justify-center gap-2">
               <button className="btn-primary" onClick={() => fileRef.current?.click()} disabled={busy}>
                 📷 {busy ? t('mo_processing') : t('mo_pick')}
@@ -265,14 +265,14 @@ export default function Mohar({ app }) {
                 role="radio"
                 aria-checked={strength === s}
                 onClick={() => setStrength(s)}
-                className={`chip justify-center ${strength === s ? 'border-stamp bg-stamp text-white' : 'border-black/15 bg-white text-ink'}`}
+                className={`chip justify-center ${strength === s ? 'border-stamp bg-stamp text-white' : 'border-toner/20 bg-white text-ink'}`}
               >
                 {t(s === 'strong' ? 'mo_strong' : 'mo_light')}
               </button>
             ))}
           </div>
         </div>
-        <p className="text-xs text-black/60">{t('mo_weak')}</p>
+        <p className="text-xs text-toner/65">{t('mo_weak')}</p>
       </section>
 
       {notice && (
@@ -282,7 +282,7 @@ export default function Mohar({ app }) {
       )}
 
       {/* Sticky download bar above the bottom nav */}
-      <div className="fixed inset-x-0 bottom-16 z-20 border-t border-black/10 bg-paper/95 px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="fixed inset-x-0 bottom-16 z-20 border-t border-toner/20 bg-paper/95 px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur">
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-2 text-sm">
           <button className="btn-ghost" onClick={downloadJPG} disabled={!results[side] || busy}>
             ⬇ {t('mo_download_jpg')}

@@ -89,7 +89,7 @@ export default function CornerCropper({ image, onConfirm, onSkip, busy }) {
   return (
     <div>
       <p className="mb-2 text-sm font-semibold text-brand">{t('mo_crop_title')}</p>
-      <div ref={boxRef} className="relative mx-auto w-full touch-none select-none overflow-visible rounded-xl bg-black/5">
+      <div ref={boxRef} className="relative mx-auto w-full touch-none select-none overflow-visible rounded-xl bg-toner/5">
         <img src={image.src} alt="" className="block w-full rounded-xl" draggable="false" />
         <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
           <polygon points={pts} fill="rgba(15,81,50,0.15)" stroke="#B42318" strokeWidth={Math.max(w, h) / 300} />

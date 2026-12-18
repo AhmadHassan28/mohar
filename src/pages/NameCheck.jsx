@@ -33,12 +33,12 @@ function Comparison({ label, cmp, lang, t }) {
   return (
     <div className="mt-2">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="w-14 shrink-0 text-xs font-semibold text-black/50 uppercase">{label}</span>
+        <span className="w-14 shrink-0 text-xs font-semibold text-toner/65">{label}</span>
         <Tokens tokens={cmp.tokens} />
-        <span className="ml-auto text-sm font-bold text-black/60">{cmp.score}</span>
+        <span className="ml-auto text-sm font-bold text-toner/65">{cmp.score}</span>
       </div>
       {cmp.issues.length === 0 ? (
-        <p className="mt-1 text-sm text-green-800">{t('nc_all_match')}</p>
+        <p className="mt-1 text-sm text-tag">{t('nc_all_match')}</p>
       ) : (
         <ul className="mt-1 space-y-1">
           {cmp.issues.map((is, i) => (
@@ -82,8 +82,8 @@ export default function NameCheck({ app }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold text-brand">{t('nc_title')}</h1>
-        <p className="mt-1 text-black/70">{t('nc_intro')}</p>
+        <h1 className="display text-4xl text-toner">{t('nc_title')}</h1>
+        <p className="mt-1 text-toner/75">{t('nc_intro')}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -148,13 +148,13 @@ export default function NameCheck({ app }) {
             <ScoreRing score={result.score} />
             <div>
               {result.score != null && <p className="text-lg font-bold">{t('nc_verdict_' + band)}</p>}
-              <p className="text-black/70">{lang === 'en' ? result.summaryEn : result.summaryUr}</p>
+              <p className="text-toner/75">{lang === 'en' ? result.summaryEn : result.summaryUr}</p>
             </div>
           </div>
 
           {result.reference && result.results.length > 0 && (
             <div className="card border-brand/30 bg-brand-soft">
-              <p className="text-xs font-bold text-brand uppercase">
+              <p className="text-sm font-bold text-brand">
                 {t('nc_reference')}: {result.reference.type}
               </p>
               <p className="mt-1 font-semibold">
@@ -183,12 +183,12 @@ export default function NameCheck({ app }) {
           )}
 
           <button className="btn-stamp w-full" onClick={() => app.go('mohar')}>
-            {t('step2_title')} →
+            {t('step2_title')}
           </button>
         </section>
       )}
 
-      <footer className="text-center text-sm text-black/60">
+      <footer className="text-center text-sm text-toner/65">
         <p>{t('nc_disclaimer')}</p>
         <p>{t('nc_nothing_saved')}</p>
       </footer>
